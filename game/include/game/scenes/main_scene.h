@@ -1,12 +1,15 @@
 #pragma once
 
 #include <engine/core/scene.h>
+#include <engine/core/asset_manager.h>
 
-namespace bs
+namespace hs
 {
     class MainScene : public bk::Scene
     {
     public:
-        MainScene(std::string name);
+        MainScene(const std::string& name, bk::AssetManager& assets);
+
+        void load() override;
     };
 }

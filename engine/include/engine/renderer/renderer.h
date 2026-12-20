@@ -4,6 +4,7 @@
 
 #include "engine/renderer/shader.h"
 #include "engine/renderer/model.h"
+#include "engine/math/transform.h"
 
 namespace bk
 {
@@ -13,7 +14,7 @@ namespace bk
         Renderer();
 
         void init();
-        void drawModel(Model& model);
+        void drawModel(Model& model, const Transform& transform);
         void setViewport(int x, int y, int width, int height);
         void setBackgroundColor(glm::vec4 color);
         void shutdown();
@@ -25,8 +26,5 @@ namespace bk
         unsigned int m_texture;
 
         Shader m_shader;
-        std::vector<std::unique_ptr<Model>> m_models;
-
-        void addModel(std::unique_ptr<Model> model);
     };
 }

@@ -35,15 +35,11 @@ namespace bk
         glEnable(GL_DEPTH_TEST);
 
         m_shader.load(BK_ASSET_DIR "shaders/basic.vert", BK_ASSET_DIR "shaders/unlit.frag");
-
-        std::string path = "/home/leevi/Projects/block-slaughter/game/assets/models/backpack/backpack.obj";
-
-        addModel(std::make_unique<Model>(path, Transform(glm::vec3(0.0f, 0.0f, -6.0f))));
         
         //glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
     }
 
-    void Renderer::drawModel(Model& m)
+    void Renderer::drawModel(Model& m, const Transform& transform)
     {
         glClearColor(m_backgroundColor.x,
             m_backgroundColor.y,
@@ -53,8 +49,6 @@ namespace bk
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         m_shader.use();
-
-        auto transform = m.getTransform();
 
         glm::mat4 model = glm::mat4(1.0f);
         glm::mat4 view = glm::mat4(1.0f);
@@ -69,11 +63,6 @@ namespace bk
         m_shader.setMat4("projection", projection);
 
         m.draw(m_shader);
-    }
-
-    void Renderer::addModel(std::unique_ptr<Model> model)
-    {
-        m_models.push_back(std::move(model));
     }
 
     void Renderer::setViewport(int x, int y, int width, int height)

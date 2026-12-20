@@ -1,12 +1,16 @@
 #include "game/scenes/main_scene.h"
 #include "game/backpack.h"
 
-namespace bs
+namespace hs
 {
-    MainScene::MainScene(std::string name)
-        : Scene(name)
+    MainScene::MainScene(const std::string& name, bk::AssetManager& assets)
+        : Scene(name, assets)
     {
-        std::unique_ptr<Backpack> backpack;
-        addEntity(std::make_unique<Backpack>());
+        
+    }
+
+    void MainScene::load()
+    {
+        addEntity(std::make_unique<Backpack>(m_assets));
     }
 }

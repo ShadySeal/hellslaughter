@@ -7,6 +7,6 @@ namespace bk
     public:
         virtual ~Component() = default;
 
-        virtual void update(const float& deltaTime);
+        virtual void update(float deltaTime);
     };
 }

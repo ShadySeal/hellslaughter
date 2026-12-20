@@ -3,12 +3,12 @@
 #include <engine/math/transform.h>
 #include <glm/glm.hpp>
 
-namespace bs
+namespace hs
 {
-    Backpack::Backpack()
+    Backpack::Backpack(bk::AssetManager& assets)
+        : m_modelInstance(bk::ModelInstance(*this, *assets.getModel(ASSET_DIR "models/backpack/backpack.obj")))
     {
-        m_transform.position.z = -6.0f;
-        m_model = std::make_unique<bk::Model>(ASSET_DIR "models/backpack/backpack.obj", m_transform);
+
     }
 
     Backpack::~Backpack()
@@ -18,6 +18,6 @@ namespace bs
 
     void Backpack::update(float deltaTime)
     {
-        m_model->getTransform().position.z += 0.2f * deltaTime;
+        m_modelInstance.entity->getTransform().position.z -= 0.2f * deltaTime;
     }
 }
