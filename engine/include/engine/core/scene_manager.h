@@ -11,17 +11,16 @@ namespace bk
 
         static SceneManager& get() { return *s_instance; };
 
-        void setActiveScene(std::string name);
+        void setActiveScene(const std::string& name);
         Scene& getActiveScene() const { return *m_activeScene; };
 
-        void addScene(const std::shared_ptr<Scene>& scene);
-        std::shared_ptr<Scene> getScene(std::string name);
+        void addScene(std::unique_ptr<Scene> scene);
 
     private:
         static SceneManager* s_instance;
 
-        std::shared_ptr<Scene> m_activeScene;
+        Scene* m_activeScene;
 
-        std::vector<std::shared_ptr<Scene>> m_scenes;
+        std::unordered_map<std::string, std::unique_ptr<Scene>> m_scenes;
     };
 }

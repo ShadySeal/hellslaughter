@@ -12,33 +12,21 @@ namespace bk
         s_instance = this;
     }
 
-    void SceneManager::setActiveScene(std::string name)
+    void SceneManager::setActiveScene(const std::string& name)
     {
-        for (auto& scene : m_scenes)
-        {
-            if (scene->getName() == name)
-            {
-                m_activeScene = scene;
-                break;
-            }
-        }
-    }
+        auto it = m_scenes.find(name);
 
-    void SceneManager::addScene(const std::shared_ptr<Scene>& scene)
-    {
-        m_scenes.push_back(scene);
-    }
-
-    std::shared_ptr<Scene> SceneManager::getScene(std::string name)
-    {
-        for (auto scene : m_scenes)
+        if (!it->second)
         {
-            if (scene->getName() == name)
-            {
-                return scene;
-            }
+            return;
         }
 
-        return nullptr;
+        m_activeScene = it->second.get();
+        m_activeScene->load();
+    }
+
+    void SceneManager::addScene(std::unique_ptr<Scene> scene)
+    {
+        m_scenes[scene->getName()] = std::move(scene);
     }
 }

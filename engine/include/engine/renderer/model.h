@@ -1,8 +1,12 @@
 #pragma once
 
-#include <assimp/scene.h>
+#include <assimp/material.h> // defines aiTextureType
 
 #include "engine/renderer/mesh.h"
+
+struct aiScene;
+struct aiNode;
+struct aiMesh;
 
 namespace bk
 {

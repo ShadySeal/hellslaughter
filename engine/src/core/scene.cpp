@@ -28,13 +28,41 @@ namespace bk
         }
     }
 
-    void Scene::addEntity(std::unique_ptr<Entity> entity)
+    void Scene::addEntity(Entity& entity)
     {
-        m_entities.push_back(std::move(entity));
+        m_entities.push_back(&entity);
     }
 
-    void Scene::addModelInstance(ModelInstance* instance)
+    void Scene::addModelInstance(ModelInstance& instance)
     {
-        m_modelInstances.push_back(instance);
+        m_modelInstances.push_back(&instance);
+    }
+
+    Entity* Scene::getEntity(const Entity& entity)
+    {
+        if (m_entities.empty()) return nullptr;
+
+        for (auto e : m_entities)
+        {
+            if (e == &entity)
+            {
+                return e;
+            }
+        }
+
+        return nullptr;
+    }
+
+    void Scene::removeEntity(const Entity& entity)
+    {
+        std::erase_if(m_entities, [&entity](const Entity* e)
+        {
+            return e == &entity;
+        });
+    }
+
+    void Scene::removeModelInstance(const ModelInstance& instance)
+    {
+        std::erase(m_modelInstances, &instance);
     }
 }

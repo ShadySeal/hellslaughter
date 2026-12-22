@@ -1,6 +1,7 @@
 #pragma once
 
 #include "engine/core/window.h"
+#include "engine/core/input.h"
 #include "engine/renderer/renderer.h"
 #include "engine/core/log.h"
 #include "engine/core/events/event_propagator.h"
@@ -32,7 +33,9 @@ namespace bk
         static App* s_instance;
 
         std::unique_ptr<Window> m_window;
+        std::unique_ptr<Input> m_input;
         std::unique_ptr<Renderer> m_renderer;
+        
         bool m_running;
         LayerStack m_layerStack;
 

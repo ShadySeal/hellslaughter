@@ -19,11 +19,8 @@ int main()
     bk::AssetManager assetManager;
 
     bk::SceneManager sceneManager;
-
-    std::shared_ptr<hs::MainScene> mainScene = std::make_shared<hs::MainScene>("Main Scene", assetManager);
-    sceneManager.addScene(mainScene);
+    sceneManager.addScene(std::make_unique<hs::MainScene>("Main Scene", assetManager));
     sceneManager.setActiveScene("Main Scene");
-    mainScene->load();
 
     app.run();
 

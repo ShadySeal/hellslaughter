@@ -1,5 +1,5 @@
 #include "game/scenes/main_scene.h"
-#include "game/backpack.h"
+
 
 namespace hs
 {
@@ -9,8 +9,14 @@ namespace hs
         
     }
 
+    MainScene::~MainScene()
+    {
+        removeEntity(*m_backpack);
+    }
+
     void MainScene::load()
     {
-        addEntity(std::make_unique<Backpack>(m_assets));
+        m_backpack = std::make_unique<Backpack>(m_assets);
+        addEntity(*m_backpack);
     }
 }

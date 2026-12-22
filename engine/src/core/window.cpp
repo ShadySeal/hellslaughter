@@ -190,6 +190,23 @@ namespace bk
         return static_cast<float>(glfwGetTime());
     }
 
+    int Window::getKey(int keycode) const
+    {
+        return glfwGetKey(m_window, keycode);
+    }
+
+    int Window::getMouseButton(int button) const
+    {
+        return glfwGetMouseButton(m_window, button);
+    }
+
+    std::pair<float, float> Window::getCursorPosition() const
+    {
+        double x, y;
+        glfwGetCursorPos(m_window, &x, &y);
+        return { (float)x, (float)y };
+    }
+
     void Window::shutdown() const
     {
         glfwTerminate();

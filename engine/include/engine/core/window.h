@@ -27,6 +27,10 @@ namespace bk
         GLFWwindow* getNativeWindow() const { return m_window; };
         static void* getProcAddress(const char* procname);
         float getTime();
+        
+        int getKey(int keycode) const;
+        int getMouseButton(int button) const;
+        std::pair<float, float> getCursorPosition() const;
 
         void shutdown() const;
 

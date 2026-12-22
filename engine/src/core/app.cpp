@@ -14,6 +14,8 @@ namespace bk
         m_window = std::make_unique<Window>();
         m_window->setEventCallback(BIND_EVENT_FN(App::onEvent));
 
+        m_input = std::make_unique<Input>();
+
         m_renderer = std::make_unique<Renderer>();
         m_renderer->init();
     }

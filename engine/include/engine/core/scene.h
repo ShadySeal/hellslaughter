@@ -12,11 +12,19 @@ namespace bk
     class Scene
     {
     public:
+        Scene(const std::string& name, AssetManager& assets);
+        virtual ~Scene() = default;
+
         void update(float deltaTime);
         void render(Renderer& renderer);
 
-        void addEntity(std::unique_ptr<Entity> entity);
-        void addModelInstance(ModelInstance* instance);
+        void addEntity(Entity& entity);
+        void addModelInstance(ModelInstance& instance);
+
+        Entity* getEntity(const Entity& entity);
+
+        void removeEntity(const Entity& entity);
+        void removeModelInstance(const ModelInstance& instance);
 
         std::string getName() const { return m_name; };
         glm::vec4 getBackgroundColor() { return m_backgroundColor; };
@@ -24,14 +32,12 @@ namespace bk
         virtual void load() = 0;
 
     protected:
-        Scene(const std::string& name, AssetManager& assets);
-
-        const  std::string m_name;
+        const std::string m_name;
         AssetManager& m_assets;
 
         glm::vec4 m_backgroundColor;
 
-        std::vector<std::unique_ptr<Entity>> m_entities;
+        std::vector<Entity*> m_entities;
         std::vector<ModelInstance*> m_modelInstances;
     };
 }

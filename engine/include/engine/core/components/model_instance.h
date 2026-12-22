@@ -10,6 +10,7 @@ namespace bk
         Entity* entity;
         Model* model;
 
-        ModelInstance(Entity& entity, Model& model);
+        ModelInstance(Entity* entity, Model* model)
+            : entity(entity), model(model) {}
     };
 }
