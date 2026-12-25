@@ -4,6 +4,7 @@
 #include <engine/core/scene_manager.h>
 #include <engine/core/input.h>
 #include <engine/core/key_codes.h>
+#include <engine/core/mouse_codes.h>
 #include <engine/core/log.h>
 #include <glm/glm.hpp>
 
@@ -22,7 +23,7 @@ namespace hs
 
     void Backpack::update(float deltaTime)
     {
-        if (bk::Input::get().isKeyPressed(BK_KEY_W))
+        if (bk::Input::get().isMouseDown(BK_MOUSE_BUTTON_LEFT))
         {
             m_modelInstance.entity->getTransform().position.z -= 0.2f * deltaTime;
         }

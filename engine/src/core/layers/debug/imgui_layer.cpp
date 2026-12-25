@@ -4,9 +4,16 @@
 #include "engine/core/layers/debug/imgui_layer.h"
 
 #include "engine/core/app.h"
+#include "engine/core/input.h"
+#include "engine/core/key_codes.h"
 
 namespace bk
 {
+    ImGuiLayer::ImGuiLayer()
+    {
+        m_visible = true;
+    }
+
     void ImGuiLayer::onAttach()
     {
         ImGui::CreateContext();
@@ -25,11 +32,16 @@ namespace bk
     
     void ImGuiLayer::onUpdate(float deltaTime)
     {
-        
+        if (Input::get().isKeyPressed(BK_KEY_F12))
+        {
+            m_visible = !m_visible;
+        } 
     }
 
     void ImGuiLayer::onRender(Renderer& renderer)
     {
+        if (!m_visible) return;
+
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
@@ -38,5 +50,10 @@ namespace bk
 
         ImGui::Render();
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+    }
+
+    void ImGuiLayer::onEvent(Event& event)
+    {
+
     }
 }

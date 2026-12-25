@@ -9,6 +9,8 @@
 #include "engine/core/events/window_resize_event.h"
 #include "engine/core/layers/layer.h"
 #include "engine/core/layers/layer_stack.h"
+#include "engine/core/layers/game_layer.h"
+#include "engine/core/layers/debug/imgui_layer.h"
 
 namespace bk
 {
@@ -24,6 +26,8 @@ namespace bk
 
         void pushLayer(Layer* layer);
         void pushOverlay(Layer* layer);
+        void popLayer(Layer* layer);
+        void popOverlay(Layer* layer);
 
         Window& getWindow() { return *m_window; };
 

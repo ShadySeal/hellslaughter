@@ -1,6 +1,7 @@
 #include "engine/core/app.h"
 
 #include "engine/core/assert.h"
+#include "engine/core/key_codes.h"
 
 namespace bk
 {
@@ -38,6 +39,8 @@ namespace bk
 
             m_window->pollEvents();
 
+            m_input->update();
+
             for (Layer* layer : m_layerStack)
             {
                 layer->onUpdate(m_deltaTime);
@@ -55,6 +58,30 @@ namespace bk
         m_window->shutdown();
     }
 
+    void App::pushLayer(Layer* layer)
+    {
+        m_layerStack.pushLayer(layer);
+        layer->onAttach();
+    }
+
+    void App::pushOverlay(Layer* layer)
+    {
+        m_layerStack.pushOverlay(layer);
+        layer->onAttach();
+    }
+
+    void App::popLayer(Layer* layer)
+    {
+        m_layerStack.popLayer(layer);
+        layer->onDetach();
+    }
+
+    void App::popOverlay(Layer* layer)
+    {
+        m_layerStack.popOverlay(layer);
+        layer->onDetach();
+    }
+
     void App::onEvent(Event& event)
     {
         EventPropagator propagator(event);
@@ -70,18 +97,6 @@ namespace bk
                 break;
             }
         }
-    }
-
-    void App::pushLayer(Layer* layer)
-    {
-        m_layerStack.pushLayer(layer);
-        layer->onAttach();
-    }
-
-    void App::pushOverlay(Layer* layer)
-    {
-        m_layerStack.pushOverlay(layer);
-        layer->onAttach();
     }
 
     void App::onWindowClosed(WindowCloseEvent& event)
